@@ -21,6 +21,17 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
 .doc{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#123B2C;background:#EAF1EC;border-radius:8px;padding:8px 12px;align-self:flex-start}
 .bl{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45;color:#1F2A24}
 .bl li::marker{color:#B3261E}
+.gasto{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #E3D9C4;border-radius:12px;padding:12px 16px}
+.gasto-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gasto-head .lbl{margin:0}
+.gasto-total{font-family:Fraunces,serif;font-size:26px;font-weight:700;color:#123B2C}
+.g-rows{display:flex;flex-direction:column;gap:8px}
+.g-row{display:grid;grid-template-columns:1fr 120px 32px;gap:8px;align-items:center}
+.g-row input{font:inherit;font-size:15px;color:#1F2A24;background:#FBF6EC;border:1px solid #E3D9C4;border-radius:8px;padding:8px 10px;box-sizing:border-box;width:100%;min-width:0}
+.g-row button,.g-add{font:inherit;cursor:pointer;border:0;border-radius:8px}
+.g-row button{height:34px;background:#F3DDD8;color:#B3261E;font-weight:700}
+.g-add{align-self:flex-start;font-size:14px;font-weight:600;color:#123B2C;background:#EAF1EC;padding:8px 12px}
+.g-add:hover{background:#D6E6DB}
 @media (max-width: 760px){.col{border-left:0 !important;padding-left:0 !important}}
 </style>
 
@@ -102,6 +113,11 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
           </div>
           <a class="doc" href="#" data-pdf="b89d736f635181b3107a956ba354b0c9" data-name="Reserva-St-Cyprien-5-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg><span>Reserva St Cyprien&nbsp;</span></a>
         </div>
+        <div class="gasto" data-day="dia1">
+          <div class="gasto-head"><p class="lbl">Gastos del día · desglose</p><span class="gasto-total">0,00 €</span></div>
+          <div class="g-rows"></div>
+          <button type="button" class="g-add">+ Añadir gasto</button>
+        </div>
       </div>
     </article>
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
@@ -138,6 +154,11 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
           </div>
           <a class="doc" href="#" data-pdf="e50b7dcf9234ddbfc21a38bb1ac7b087" data-name="Reserva-St-Quirze-6-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg>Reserva St Quirze - 6 dic</a>
         </div>
+        <div class="gasto" data-day="dia2">
+          <div class="gasto-head"><p class="lbl">Gastos del día · desglose</p><span class="gasto-total">0,00 €</span></div>
+          <div class="g-rows"></div>
+          <button type="button" class="g-add">+ Añadir gasto</button>
+        </div>
       </div>
     </article>
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
@@ -169,6 +190,11 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
               <li>Vic queda a 20 min del hotel</li>
             </ul>
           </div>
+        </div>
+        <div class="gasto" data-day="dia3">
+          <div class="gasto-head"><p class="lbl">Gastos del día · desglose</p><span class="gasto-total">0,00 €</span></div>
+          <div class="g-rows"></div>
+          <button type="button" class="g-add">+ Añadir gasto</button>
         </div>
       </div>
     </article>
@@ -231,6 +257,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-pdf]');if
 const b=atob(PDFS[a.dataset.pdf]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
 const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));const w=window.open(url,'_blank');
 if(!w){const d=document.createElement('a');d.href=url;d.download=a.dataset.name;document.body.appendChild(d);d.click();d.remove();}});
+document.querySelectorAll('.gasto').forEach(box=>{
+const key='xmas-gastos-'+box.dataset.day,rows=box.querySelector('.g-rows'),tot=box.querySelector('.gasto-total');
+const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const save=()=>{const d=[...rows.children].map(r=>({c:r.querySelector('.g-c').value,a:r.querySelector('.g-a').value}));
+localStorage.setItem(key,JSON.stringify(d));tot.textContent=fmt(d.reduce((t,x)=>t+(parseFloat(String(x.a).replace(',','.'))||0),0));};
+const add=(c='',a='')=>{const r=document.createElement('div');r.className='g-row';
+r.innerHTML='<input class="g-c" type="text" placeholder="Qué es (parking, comida…)"><input class="g-a" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00 €"><button type="button" aria-label="Quitar gasto">×</button>';
+r.querySelector('.g-c').value=c;r.querySelector('.g-a').value=a;r.addEventListener('input',save);
+r.querySelector('button').onclick=()=>{r.remove();save();};rows.appendChild(r);};
+let d=[];try{d=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
+if(!d.length)d=[{c:'',a:''}];d.forEach(x=>add(x.c,x.a));save();
+box.querySelector('.g-add').onclick=()=>{add();rows.lastChild.querySelector('.g-c').focus();};
+});
 </script>
 </body>
 </html>
