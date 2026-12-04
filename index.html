@@ -38,7 +38,7 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
 .g-row button{height:34px;background:#F3DDD8;color:#B3261E;font-weight:700}
 .g-add{align-self:flex-start;font-size:14px;font-weight:600;color:#123B2C;background:#EAF1EC;padding:8px 12px}
 .g-add:hover{background:#D6E6DB}
-@media (max-width:760px){.hd>div{padding-right:58px}.tree{position:absolute !important;right:0;top:26px;width:44px !important;height:55px !important}}
+@media (max-width:760px){.ttl{white-space:nowrap;font-size:calc((90vw - 64px) / 9.4) !important}.hd>div{padding-right:58px}.tree{position:absolute !important;right:0;top:26px;width:44px !important;height:55px !important}}
 @media (max-width:760px){.sl-h{display:none !important}.sl-b{display:block !important}}
 @media (max-width: 760px){.col{border-left:0 !important;padding-left:0 !important}}
 </style>
@@ -61,7 +61,7 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
   <header class="hd" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; position: relative">
     <div style="display: flex; flex-direction: column; gap: 10px">
       <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #D9A441">Kevin &amp; Bea · 5–7 diciembre</p>
-      <h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: clamp(42px, 8vw, 76px); line-height: 1; color: #FBF6EC">Escapada <span style="font-style: italic; font-weight: 500; color: #F2B8A8">navideña</span></h1>
+      <h1 class="ttl" style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: clamp(42px, 8vw, 76px); line-height: 1; color: #FBF6EC">Escapada <span style="font-style: italic; font-weight: 500; color: #F2B8A8">navideña</span></h1>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 600; color: #FBF6EC">
         <span>Perpiñán</span><span style="color: #D9A441">✦</span>
         <span>Le Barcarès</span><span style="color: #D9A441">✦</span>
@@ -84,9 +84,9 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
   <!-- Itinerary -->
   <section aria-label="Itinerario" style="flex: 1; display: flex; flex-direction: column; gap: 20px; position: relative">
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-      <div style="flex: none; background: #B3261E; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px">
-        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FFD9CF">Día 1 · Sábado</p>
+      <div style="flex: none; background: #B3261E; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; font-weight: 700; line-height: 1">5 dic</h2>
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FFD9CF">Día 1 · Sábado</p>
         <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida 6:00 → Llegada 9:00</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
@@ -98,7 +98,7 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
             <div>
               <p class="lbl">Aparcamiento</p>
               <p class="txt">Gratis en la calle sábados, domingos y festivos</p>
-              <p class="txt" style="font-size: 13px; color: #4A5650; margin-top: 4px">P. Sant Martí y P. Aragó: 2 € de 12:00–14:00 y de 19:00–08:00</p>
+              <p class="txt" style="font-size: 13px; color: #4A5650; margin-top: 4px">De pago: P. Sant Martí y P. Aragó: 2 € de 12:00–14:00 y de 19:00–08:00</p>
             </div>
           </div>
           <div class="col" style="display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #E3D9C4; padding-left: 24px">
@@ -133,9 +133,9 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
       </div>
     </article>
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-      <div style="flex: none; background: #2E7D55; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px">
-        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #D3F0DF">Día 2 · Domingo</p>
+      <div style="flex: none; background: #2E7D55; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; font-weight: 700; line-height: 1">6 dic</h2>
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #D3F0DF">Día 2 · Domingo</p>
         <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida [HORA] → Llegada [HORA]</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
@@ -177,9 +177,9 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
       </div>
     </article>
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
-      <div style="flex: none; background: #8A5A12; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px">
-        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #F7E3BC">Día 3 · Lunes</p>
+      <div style="flex: none; background: #8A5A12; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 32px; font-weight: 700; line-height: 1">7 dic</h2>
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #F7E3BC">Día 3 · Lunes</p>
         <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida a 20 min del hotel → Llegada [HORA]</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
