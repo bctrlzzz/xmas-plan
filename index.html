@@ -195,7 +195,7 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
           <div style="display: flex; flex-direction: column; gap: 12px">
             <div style="background: #FFFFFF; border: 1px solid #E3D9C4; border-radius: 12px; padding: 14px 16px">
               <p class="lbl">Horario</p>
-              <p style="margin: 0; font-family: Fraunces, serif; font-size: 26px; font-weight: 700; color: #123B2C">10:00–21:00</p>
+              <p style="margin: 0; font-family: Fraunces, serif; font-size: 26px; font-weight: 700; color: #123B2C">10:00 – 21:00</p>
             </div>
             <div style="background: #FFFFFF; border: 1px solid #E3D9C4; border-radius: 12px; padding: 14px 16px">
               <p class="lbl">Precio</p>
@@ -271,7 +271,7 @@ const b=atob(PDFS[a.dataset.pdf]);const u=new Uint8Array(b.length);for(let i=0;i
 const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));const w=window.open(url,'_blank');
 if(!w){const d=document.createElement('a');d.href=url;d.download=a.dataset.name;document.body.appendChild(d);d.click();d.remove();}});
 /* ===== Sincronización (Supabase). Rellena estas dos líneas; vacías = solo guarda en este móvil ===== */
-const SB_URL='',SB_KEY='';
+const SB_URL='https://sthgrbgbruvfxgofgwbh.supabase.co',SB_KEY='sb_publishable_sHtNXAq9j7ztxPZKqu91MQ_OdUJQxz2';
 const subs={},remote={push(){}};
 const store={get:k=>localStorage.getItem('xmas-'+k),
 set(k,v){localStorage.setItem('xmas-'+k,v);remote.push(k,v);},on(k,fn){subs[k]=fn;}};
