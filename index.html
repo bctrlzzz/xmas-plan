@@ -26,7 +26,7 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
 .gasto{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #E3D9C4;border-radius:12px;padding:12px 16px}
 .gasto-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gasto-head .lbl{margin:0}
-.gasto-total{font-family:Fraunces,serif;font-size:23px;font-weight:700;color:#123B2C}
+.gasto-total{font-family:Fraunces,serif;font-size:23px;font-weight:700;color:#123B2C;white-space:nowrap;flex:none}
 .g-budget{display:flex;flex-direction:column;gap:6px}
 .g-budget-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:600;color:#4A5650}
 .g-left{color:#2E7D55}.g-left.over{color:#B3261E}
@@ -41,8 +41,11 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
 .g-add{align-self:flex-start;font-size:14px;font-weight:600;color:#123B2C;background:#EAF1EC;padding:8px 12px}
 .g-add:hover{background:#D6E6DB}
 @media (max-width:760px){.route{flex-wrap:nowrap !important;white-space:nowrap;gap:4px !important;margin-right:-58px;font-size:calc((90vw - 36px) / 25) !important}.tree{top:14px !important}.ttl{white-space:nowrap;font-size:calc((90vw - 64px) / 9.4) !important}.hd>div{padding-right:58px}.tree{position:absolute !important;right:0;top:26px;width:44px !important;height:55px !important}}
-@media (max-width:760px){.sl-h{display:none !important}.sl-b{display:block !important}}
+@media (min-width:1100px){.itin{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px !important;align-items:stretch}.itin>article{min-width:0}.itin>article>div:nth-child(2){justify-content:flex-start !important}.itin .gasto{margin-top:auto}}
+.trow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}.sl-b{margin:0;font-size:15px;font-weight:700;color:#123B2C;text-align:right;opacity:.6;margin-left:auto}
 @media (max-width: 760px){.col{border-left:0 !important;padding-left:0 !important}}
+@media (max-width:760px){.col[style*="border-left"]{border-left:0 !important;padding-left:0 !important;border-top:1px solid #E3D9C4;padding-top:16px}}
+@media (min-width:1100px){.itin .col[style*="border-left"]{border-left:0 !important;padding-left:0 !important;border-top:1px solid #E3D9C4;padding-top:16px}}
 </style>
 
 <style>html,body{margin:0;padding:0;background:#123B2C}</style>
@@ -84,44 +87,39 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
   </header>
 
   <!-- Itinerary -->
-  <section aria-label="Itinerario" style="flex: 1; display: flex; flex-direction: column; gap: 20px; position: relative">
+  <section class="itin" aria-label="Itinerario" style="flex: 1; display: flex; flex-direction: column; gap: 20px; position: relative">
     <article style="flex: 1; background: #FBF6EC; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
       <div style="flex: none; background: #B3261E; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FFD9CF">Día 1 · Sábado</p>
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 22px; font-weight: 700; line-height: 1">5 dic</h2>
-        <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida 6:00 → Llegada 9:00</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
-        <p class="sl-b" style="display: none; margin: 0; font-size: 15px; font-weight: 700; color: #123B2C">Salida 6:00 → Llegada 9:00</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
           <div style="display: flex; flex-direction: column; gap: 10px">
-            <h3 class="place">Perpiñán</h3>
+            <div class="trow">
+              <h3 class="place">Perpiñán</h3>
+              <p class="sl-b">6:00 → 9:00</p>
+            </div>
             <p class="sub">A 25 min de Le Barcarès</p>
             <div>
-              <p class="lbl">Aparcamiento</p>
+              <p class="lbl">Aparcamiento · Gratis</p>
               <p class="txt">Gratis en la calle sábados, domingos y festivos</p>
-              <p class="txt" style="font-size: 13px; color: #4A5650; margin-top: 4px">De pago: P. Sant Martí y P. Aragó: 2 € de 12:00–14:00 y de 19:00–08:00</p>
+              <!-- <p class="txt" style="font-size: 13px; color: #4A5650; margin-top: 4px">De pago: P. Sant Martí y P. Aragó: 2 € de 12:00–14:00 y de 19:00–08:00</p> -->
             </div>
           </div>
           <div class="col" style="display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #E3D9C4; padding-left: 24px">
             <h3 class="place">Villa Noël Le Barcarès</h3>
-            <p class="sub">Tarde · Rond-Point du Roussillon</p>
+            <p class="sub">Rond-Point du Roussillon</p>
+            <p class="lbl">Horario · 11:00 – 01:00</p>
             <div>
-              <p class="lbl">Aparcamiento</p>
-              <p class="txt">Gratis</p>
+              <p class="lbl">Aparcamiento · Gratis</p>
+              <a class="doc" href="#" data-pdf="ae92b5728fe79d7d193b6242e0e61a82" data-name="Entradas-Villa-Noel-5-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg><span>Entradas Villa Noël&nbsp;</span></a>
             </div>
-            <div>
-              <p class="lbl">Horario</p>
-              <p class="txt">11:00–01:00 · última entrada 00:00</p>
-            </div>
-            <a class="doc" href="#" data-pdf="ae92b5728fe79d7d193b6242e0e61a82" data-name="Entradas-Villa-Noel-5-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M14 6v12" stroke-dasharray="2 2"></path></svg><span>Entradas Villa Noël&nbsp;</span></a>
           </div>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: #FFFFFF; border: 1px solid #E3D9C4; border-radius: 12px; padding: 12px 16px">
           <div>
             <p class="lbl">Dormir: St-Cyprien</p>
-            <p class="txt" style="font-size: 14px">· 13 12 Rue Condorcet, 66750 Saint-Cyprien-Plage</p>
-            <p class="txt" style="font-size: 14px">· Parking privado gratis cerca</p>
             <p class="txt" style="font-size: 14px">· Check-in 15:00–23:00 </p>
           </div>
           <a class="doc" href="#" data-pdf="b89d736f635181b3107a956ba354b0c9" data-name="Reserva-St-Cyprien-5-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg><span>Reserva St Cyprien&nbsp;</span></a>
@@ -138,13 +136,14 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
       <div style="flex: none; background: #2E7D55; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #D3F0DF">Día 2 · Domingo</p>
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 22px; font-weight: 700; line-height: 1">6 dic</h2>
-        <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida [HORA] → Llegada [HORA]</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
-        <p class="sl-b" style="display: none; margin: 0; font-size: 15px; font-weight: 700; color: #123B2C">Salida [HORA] → Llegada [HORA]</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
           <div>
-            <h3 class="place">Perpiñán</h3>
+            <div class="trow">
+              <h3 class="place">Perpiñán</h3>
+              <p class="sl-b">[HORA] → [HORA]</p>
+            </div>
             <ul class="bl">
               <li><br></li>
             </ul>
@@ -158,14 +157,13 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
           <div class="col" style="border-left: 1px solid #E3D9C4; padding-left: 24px">
             <h3 class="place">Setcases</h3>
             <ul class="bl">
-              <li><strong>Comida:</strong> restaurante en Setcases — <strong style="color: #B3261E">reservar</strong></li>
+              <li><strong>Comida:</strong> restaurante en Setcases</li>
             </ul>
           </div>
         </div>
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: #FFFFFF; border: 1px solid #E3D9C4; border-radius: 12px; padding: 12px 16px">
           <div>
             <p class="lbl">Dormir: Sant Quirze de Besora</p>
-            <p class="txt" style="font-size: 14px">· Carretera de Berga, 2</p>
             <p class="txt" style="font-size: 14px">· Check-in 16:00–20:00</p>
           </div>
           <a class="doc" href="#" data-pdf="e50b7dcf9234ddbfc21a38bb1ac7b087" data-name="Reserva-St-Quirze-6-dic.pdf"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg>Reserva St Quirze - 6 dic</a>
@@ -182,14 +180,16 @@ a.doc:hover{background:#D6E6DB;color:#123B2C}
       <div style="flex: none; background: #8A5A12; color: #FBF6EC; padding: 14px clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; justify-content: space-between;">
         <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #F7E3BC">Día 3 · Lunes</p>
         <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 22px; font-weight: 700; line-height: 1">7 dic</h2>
-        <p class="sl-h" style="margin: 0 0 0 auto; font-size: 15px; font-weight: 600; line-height: 1.4">Salida a 20 min del hotel → Llegada [HORA]</p>
       </div>
       <div style="flex: 1; min-width: 0; padding: 20px clamp(16px, 3vw, 28px); display: flex; flex-direction: column; justify-content: center; gap: 16px">
-        <p class="sl-b" style="display: none; margin: 0; font-size: 15px; font-weight: 700; color: #123B2C">Salida a 20 min del hotel → Llegada [HORA]</p>
         <div style="display: grid; grid-template-columns: 1fr; gap: 20px">
           <div style="display: flex; flex-direction: column; gap: 10px">
-            <h3 class="place">Vic: Fira d'Artesania de Nadal</h3>
-            <p class="sub">Plaça Major de Vic</p>
+            <div class="trow">
+              <h3 class="place">Vic</h3>
+              <p class="sl-b">20 min del hotel → 18:00</p>
+            </div>
+            <p class="sub">Fira d'Artesania de Nadal</p>
+            <!-- <p class="sub">Plaça Major de Vic</p> -->
             <p class="txt" style="font-size: 14px; color: #4A5650"><a href="https://vicfires.cat/fira-d-artesania-de-nadal-2026" style="color: inherit">Más info</a></p>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px">
@@ -270,22 +270,40 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-pdf]');if
 const b=atob(PDFS[a.dataset.pdf]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
 const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));const w=window.open(url,'_blank');
 if(!w){const d=document.createElement('a');d.href=url;d.download=a.dataset.name;document.body.appendChild(d);d.click();d.remove();}});
-document.querySelectorAll('.gasto').forEach(box=>{
-const key='xmas-gastos-'+box.dataset.day,rows=box.querySelector('.g-rows'),tot=box.querySelector('.gasto-total');
+/* ===== Sincronización (Supabase). Rellena estas dos líneas; vacías = solo guarda en este móvil ===== */
+const SB_URL='',SB_KEY='';
+const subs={},remote={push(){}};
+const store={get:k=>localStorage.getItem('xmas-'+k),
+set(k,v){localStorage.setItem('xmas-'+k,v);remote.push(k,v);},on(k,fn){subs[k]=fn;}};
 const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-const save=()=>{const d=[...rows.children].map(r=>({c:r.querySelector('.g-c').value,a:r.querySelector('.g-a').value}));
-localStorage.setItem(key,JSON.stringify(d));const sum=d.reduce((t,x)=>t+(parseFloat(String(x.a).replace(',','.'))||0),0);tot.textContent=fmt(sum);
+document.querySelectorAll('.gasto').forEach(box=>{
+const key='gastos-'+box.dataset.day,rows=box.querySelector('.g-rows'),tot=box.querySelector('.gasto-total');
+const data=()=>[...rows.children].map(r=>({c:r.querySelector('.g-c').value,a:r.querySelector('.g-a').value}));
+const calc=()=>{const sum=data().reduce((t,x)=>t+(parseFloat(String(x.a).replace(',','.'))||0),0);tot.textContent=fmt(sum);
 const left=50-sum,l=box.querySelector('.g-left'),bar=box.querySelector('.g-bar i');
 l.textContent=left>=0?'Quedan '+fmt(left):'Te pasas '+fmt(-left);l.classList.toggle('over',left<0);
 bar.style.width=Math.min(100,sum/50*100)+'%';bar.classList.toggle('over',left<0);};
+const save=()=>{store.set(key,JSON.stringify(data()));calc();};
 const add=(c='',a='')=>{const r=document.createElement('div');r.className='g-row';
 r.innerHTML='<input class="g-c" type="text" placeholder="Qué es (parking, comida…)"><input class="g-a" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00 €"><button type="button" aria-label="Quitar gasto">×</button>';
 r.querySelector('.g-c').value=c;r.querySelector('.g-a').value=a;r.addEventListener('input',save);
 r.querySelector('button').onclick=()=>{r.remove();save();};rows.appendChild(r);};
-let d=[];try{d=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
-if(!d.length)d=[{c:'',a:''}];d.forEach(x=>add(x.c,x.a));save();
+const render=v=>{let d=[];try{d=JSON.parse(v)||[];}catch(e){}if(!d.length)d=[{c:'',a:''}];rows.innerHTML='';d.forEach(x=>add(x.c,x.a));calc();};
+render(store.get(key));
+store.on(key,v=>{if(!box.contains(document.activeElement))render(v);});
 box.querySelector('.g-add').onclick=()=>{add();rows.lastChild.querySelector('.g-c').focus();};
 });
+document.querySelectorAll('.it input[type=checkbox]').forEach((c,i)=>{const k='chk-'+i+'-'+c.parentElement.textContent.trim();
+c.checked=store.get(k)==='1';c.addEventListener('change',()=>store.set(k,c.checked?'1':'0'));
+store.on(k,v=>{c.checked=v==='1';});});
+if(SB_URL&&SB_KEY){const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+sc.onload=()=>{const sb=supabase.createClient(SB_URL,SB_KEY);
+remote.push=(k,v)=>sb.from('state').upsert({key:k,value:v,updated_at:new Date().toISOString()}).then(r=>{if(r.error)console.warn(r.error);});
+const apply=r=>{const f=subs[r.key];if(f&&r.value!==store.get(r.key)){localStorage.setItem('xmas-'+r.key,r.value);f(r.value);}};
+const pull=()=>sb.from('state').select('*').then(({data})=>(data||[]).forEach(apply));
+pull();sb.channel('state').on('postgres_changes',{event:'*',schema:'public',table:'state'},p=>p.new&&apply(p.new)).subscribe();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});};
+document.head.appendChild(sc);}
 </script>
 </body>
 </html>
